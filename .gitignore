@@ -7,3 +7,6 @@
 node_modules/
 _preview-*.html
 _site/
+
+# Claude Code agent worktrees
+.claude/worktrees/

@@ -1,0 +1,12 @@
+{
+  "name": "letstalkbcn",
+  "private": true,
+  "description": "Build tooling for the static site letstalkbcn.com: minifies css/main.css and stamps ?v= cache-busting hashes. Run from the repo root: npm --prefix tools ci && npm --prefix tools run build",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

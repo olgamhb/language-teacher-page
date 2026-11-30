@@ -1,0 +1,21 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/).
+# Only Cloudflare (letstalkbcn.com) reads this file; the GitHub Pages mirror ignores it.
+# Rules must not overlap: Cloudflare joins repeated headers with a comma, which would produce a
+# conflicting Cache-Control. HTML keeps the Pages default (max-age=0, must-revalidate) so deploys show up at once.
+
+# Fonts never change in place (a new font gets a new file name).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS and JS are referenced with ?v=<hash>, which the build (npm --prefix tools run build) updates. The 7-day lifetime limits
+# how long a stale file can stick if that step is skipped.
+/css/*
+  Cache-Control: public, max-age=604800
+/js/*
+  Cache-Control: public, max-age=604800
+
+# Images can be replaced under the same name, so their lifetime is 30 days rather than a year.
+/images/*
+  Cache-Control: public, max-age=2592000
+/favicon.ico
+  Cache-Control: public, max-age=2592000

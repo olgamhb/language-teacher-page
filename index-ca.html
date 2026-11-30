@@ -11,15 +11,15 @@
 <link rel="alternate" hreflang="en" href="https://letstalkbcn.com/index-en">
 <link rel="alternate" hreflang="x-default" href="https://letstalkbcn.com/">
 
+<!-- LCP: the hero's decorative pattern (CSS background of .icon-layer-eight) is the largest paint at every width -->
+<link rel="preload" href="images/background/pattern-03.webp" as="image" type="image/webp" fetchpriority="high">
+
 <!-- Fonts & styles -->
 <link rel="preload" href="fonts/noto-sans-tc-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/main.css?v=20261123">
+<link rel="stylesheet" href="css/main.min.css?v=295912a2a8">
 
-<!-- Scripts (deferred: run in order after parsing) -->
-<script defer src="js/jquery.js"></script>
-<script defer src="js/owl.js"></script>
-<script defer src="js/wow.js"></script>
-<script defer src="js/script.js?v=20261123"></script>
+<!-- Script (deferred: runs after parsing) -->
+<script defer src="js/script.min.js?v=2252ee8528"></script>
 
 <!-- Icons -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -105,7 +105,7 @@
 
 						<div class="pull-right nav-outer clearfix">
 							<!-- Mobile Navigation Toggler -->
-							<button type="button" class="mobile-nav-toggler" aria-controls="mobile-menu" aria-expanded="false" aria-label="Obre el menú"><span class="icon flaticon-menu-2" aria-hidden="true"></span></button>
+							<button type="button" class="mobile-nav-toggler" aria-controls="mobile-menu" aria-expanded="false" aria-label="Obre el menú"><span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M491 206H21q-8 0-14.5-6T0 185t6.5-15 14.5-6h470q8 0 14.5 6t6.5 15-6.5 15-14.5 6m0-163H21q-8 0-14.5-6.5T0 21.5t6.5-15T21 0h470q8 0 14.5 6.5t6.5 15-6.5 15T491 43m0 327H21q-5 0-10-3t-8-8-3-11q0-8 6.5-14.5T21 327h470q8 0 14.5 6.5t6.5 15-6.5 15T491 370m0 0"/></svg></span></button>
 							<!-- Main Menu -->
 							<nav class="main-menu show navbar-expand-md" aria-label="Navegació principal">
 								<div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
@@ -115,11 +115,11 @@
 										<li><a href="#comofunciona">Com funciona</a></li>
 										<li><a href="#opiniones">Opinions</a></li>
 										<li><a href="#contacto">Contacte</a></li>
-										<li class="dropdown"><a href="#" aria-expanded="false" aria-label="Idioma: català">CA</a>
+										<li class="dropdown"><a href="#" aria-expanded="false" aria-label="CA, idioma: català">CA</a>
 											<ul>
-												<li><a href="index.html" hreflang="es" lang="es" aria-label="Español">ES <img src="images/languages/es.jpg" class="img-vertical-align" alt="" width="16" height="11" loading="lazy"></a></li>
-												<li><a href="index-ca.html" hreflang="ca" lang="ca" aria-label="Català" aria-current="page">CA <img src="images/languages/ca.jpg" class="img-vertical-align" alt="" width="16" height="11" loading="lazy"></a></li>
-												<li><a href="index-en.html" hreflang="en" lang="en" aria-label="English">EN <img src="images/languages/en.jpg" class="img-vertical-align" alt="" width="16" height="12" loading="lazy"></a></li>
+												<li><a href="index.html" hreflang="es" lang="es" aria-label="ES, Español">ES <img src="images/languages/es.jpg" class="img-vertical-align" alt="" width="16" height="11" loading="lazy"></a></li>
+												<li><a href="index-ca.html" hreflang="ca" lang="ca" aria-label="CA, Català" aria-current="page">CA <img src="images/languages/ca.jpg" class="img-vertical-align" alt="" width="16" height="11" loading="lazy"></a></li>
+												<li><a href="index-en.html" hreflang="en" lang="en" aria-label="EN, English">EN <img src="images/languages/en.jpg" class="img-vertical-align" alt="" width="16" height="12" loading="lazy"></a></li>
 											</ul>
 										</li>
 
@@ -147,7 +147,7 @@
         <!-- Mobile Menu  -->
         <div class="mobile-menu" id="mobile-menu">
             <div class="menu-backdrop"></div>
-            <button type="button" class="close-btn" aria-label="Tanca el menú"><span class="icon flaticon-multiply" aria-hidden="true"></span></button>
+            <button type="button" class="close-btn" aria-label="Tanca el menú"><span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M512 23 279 256l233 233-23 23-233-233L23 512 0 489l233-233L0 23 23 0l233 233L489 0Z"/></svg></span></button>
 
             <nav class="menu-box" aria-label="Menú mòbil">
                 <div class="nav-logo"><a href="#inicio"><img src="images/logos/logo_cat.min.svg" alt="Let’s Talk – Olga Muñoz" width="100" height="84" loading="lazy"></a></div>
@@ -180,7 +180,7 @@
 						<a class="theme-btn btn-style-six" href="#comofunciona"><span class="txt">Com funciona</span></a>
 						<div class="phone-box">
 							<div class="box-inner">
-								<span class="icon flaticon-phone-call" aria-hidden="true"></span>
+								<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="m406 317 59 60q17 16 17 36.5T465 451l-14 14q-14 13-19 20-25 27-62 27h-7q-42-3-95-28-98-48-170-133-57-68-82-138-17-45-14-80 2-29 23-50l37-37q17-16 37-16t36 16q8 7 20 20 4 3 11 10l29 29q17 17 17 37.5T195 180q-1 2-4.5 5l-4.5 4q-17 18-25 25 10 21 29 46 41 51 89 81 3 2 11 6 1 0 2 1l6 3 34-34q17-17 37.5-17t36.5 17m38 114q17-17 0-34l-59-59-1-1q-7-8-15-8t-16 9l-37 37q-8 7-17 7-5 0-10-3h-2q-3-2-10-6-9-5-14-7-51-33-96-88-24-30-35-57v-1q-5-14 6-24v-1q11-10 27-26l9-9q17-17 0-34l-29-29-5.5-5.5Q136 88 135 86q-12-12-20-19v-1q-8-7-16-7t-16 7l-37 37q-13 14-15 32-2 29 12 68 24 65 78 130 67 80 159 125 48 23 85 25h5q24 0 40-17 8-9 21-22zM278 122q-6-1-9.5-6t-2.5-11 6-9.5 11-2.5q52 9 90 47t47 90q1 6-2.5 11t-9.5 6h-3q-12 0-14-12-7-43-39-75-31-31-74-38m234 104q1 6-2.5 11t-8.5 5q-2 1-3 1-12 0-14-12-13-77-69-133T282 29q-6-1-9.5-6T270 12t6-9.5T287 0q86 15 148.5 77.5T512 226"/></svg></span>
 								Truca'm
 								<a href="tel:+34635228650">+34&nbsp;635&nbsp;22&nbsp;86&nbsp;50</a>
 							</div>
@@ -220,9 +220,9 @@
 				<div class="feature-block col-lg-3 col-md-6 col-sm-12">
 					<div class="inner-box wow fadeInUp">
 						<div class="icon-box">
-							<span class="icon flaticon-languages" aria-hidden="true"></span>
+							<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M482 157q30 54 30 116 0 76-43 137-5 6-11 2t-2-10q41-58 41-129 0-55-25-103-7 4-14 4h-10q12 19 12 42 0 32-20 56 1 2 1 5v123q0 7-3.5 13t-9.5 9.5-13 3.5h-67l-1 2q5 8 17.5 24t14.5 18q31-16 56-42 5-6 10.5-.5t.5 10.5q-34 35-77 54-46 20-96 20-99 0-169-70-67-67-70-162h-9q-10 0-17.5-7.5T0 255V131q0-10 7.5-17.5T25 106h16q7 0 7 7.5t-7 7.5H25q-4 0-7 3t-3 7v124q0 4 3 7t7 3h65q6 0 11 4l46 33v-17q0-8 5.5-14t14.5-6h14q4 0 7-3t3-7V131q0-4-3-7t-7-3H76q-8 0-8-7.5t8-7.5h27q32-33 75-52 47-21 99-20v-9q0-10 7.5-17.5T302 0h156q10 0 17.5 7.5T483 25v124q0 4-1 8m-301-51q11 0 19 8 2-21-12-40l-5-6q-32 14-59 38Zm175 358q-5-5-8-8.5t-7-9-7-10.5l-34 25q-4 3-8 3-3 0-6-2-7-3-7-12v-20q0-4-5-4h-14q-11 0-18.5-7.5T234 400V296q-11 7-16 20-1 5-4 14-3 7-9 5-7-2-5-10 3-9 4-13 8-24 30-32v-3q0-11 7.5-18.5T260 251h84q0-14 11-25 16-16 18-38l-31 22q-7 5-14 1t-7-12v-20q0-5-4-5h-13q-1 4-1 7-5 26-27 41-16 11-35 11-18 0-35-10v32q0 10-7.5 17.5T181 280h-14q-5 0-5 5v20q0 8-7 12-3 2-6 2-5 0-8-3l-49-35q-1-1-2-1H49q2 47 22 88 26-21 43-19 13 2 23 14 6 8 23 9 18-2 27-16 4-6 10.5-2t1.5 11q-14 21-39 22-25-2-35-15-6-7-12-8-12-1-35 18 29 52 81 83.5T273 497q49 0 93-20zm70-64V277q0-5-3.5-8t-7.5-3H260q-5 0-8 3t-3 8v123q0 5 3 8t8 3h14q8 0 14 5.5t6 13.5v17l46-33q5-3 11-3h64q3 0 5.5-1.5t4-4 1.5-5.5m19-184q0-24-15-42h-36q-2 0-3 1l-2 1v6q-2 33-24 55-6 6-6 14h56q10 0 17 7 13-19 13-42m13-57q4 0 7-3t3-7V25q0-4-3-7t-7-3H302q-3 0-5 1.5t-3.5 4T292 25v61q0 8-7.5 8t-7.5-8V49q-41-1-80 13 14 16 17.5 37t-8.5 38v68q14 11 31 12.5t31-7.5q17-12 20-32 1-3 1-7-12-8-12-22v-28q0-7 7.5-7t7.5 7v28q0 4 3 7t7 3h15q8 0 13.5 6t5.5 14v17l42-30 4-3q5-4 12-4ZM426 50q8 0 8 7.5t-8 7.5h-15q-6 24-21 43 12 11 26 18l11 4q7 3 4 10-4 7-10 4l-11-5q-17-7-30-20-13 13-30 20l-11 5q-1 1-3 1-5 0-7-5-3-7 4-10l10-4q15-7 27-18-15-19-21-43h-15q-8 0-8-7.5t8-7.5h38V37q0-7 7.5-7t7.5 7v13Zm-46 46q11-14 15-31h-30q4 17 15 31M61 235l33-88v-1q3-5 9-5t9 5v1l34 88q2 7-5 10-1 1-2 1-5 0-7-5l-7-18H81l-6 18q-3 7-10 4t-4-10m42-70-16 43h32Zm292 128q7 0 7 7.5t-7 7.5h-10v70q0 7-7.5 7t-7.5-7v-32h-30q3 6 3 12 0 11-8 19t-19 8q-27 0-41-14-6-6-.5-11t10.5 0q10 10 31 10 5 0 8.5-3.5t3.5-8.5-3.5-8.5-8.5-3.5h-24q-7 0-7-7t7-7h24q5 0 8.5-3.5t3.5-8.5-3.5-8.5-8.5-3.5h-22q-7 0-7-7.5t7-7.5h22q11 0 19 8t8 19q0 6-3 12h30v-24h-10q-8 0-8-7.5t8-7.5Z"/></svg></span>
 						</div>
-						<h6>Espanyol i català</h6>
+						<p class="feature-text">Espanyol i català</p>
 					</div>
 				</div>
 
@@ -230,9 +230,9 @@
 				<div class="feature-block col-lg-3 col-md-6 col-sm-12">
 					<div class="inner-box wow fadeInUp">
 						<div class="icon-box">
-							<span class="icon flaticon-team-1" aria-hidden="true"></span>
+							<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="m232 141-25-21q-6-5-1-11t10-1l20 17 43-51q5-6 10.5-1t1.5 10l-48 57q-2 3-5 3h-1q-3 0-5-2m-52 40q-19-20-25.5-46t.5-52q2-8 9-5.5t5 9.5q-13 48 22 83 25 25 60 25t60-25 25-60-25-60q-27-27-65.5-24.5T183 59q-4 6-10 1.5T171 50q28-37 73-40 46-3 78 29 29 30 29 71t-29 70.5-70.5 29.5-71.5-29m302 201q10 6 15 9.5t10 12 5 20.5v44q0 6-3 9t-9 3H359v10q0 6-3 9t-9 3H210q-8 0-8-7.5t8-7.5h18l-6-9q-2-3 0-8l15-31-1-4q-3 1-5 1-4 0-8-3-2-1-3-2l-13-8-13-8-1 .5q-1 .5-2 .5v1h-1q-13 8-17.5 13t-4.5 16v41h7q8 0 8 7.5t-8 7.5h-11q-5 0-8-3t-3-9v-10H12q-6 0-9-3t-3-9v-44q0-17 7.5-25T30 382q6-3 8-5l20-11q-15-16-19-34-1-5-1-10v-42q-1-45 30-51 20-21 58-8 19 6 31 20.5t12 30.5v50q0 5-1 10-4 18-19 34l19 11h1q2 2 7 5 15 8 21 14l13-8q-14-16-18-34-2-5-2-10v-42q0-45 30-51 21-21 58-9 13 5 23 13t15.5 18 5.5 21v50q0 5-2 10-4 18-18 34l13 8q6-6 21-14 5-3 7-4l1-1 19-11q-15-16-19-34-1-5-1-10v-42q-1-45 30-51 20-21 58-8 19 6 31 20.5t12 30.5v50q0 5-1 10-4 18-19 34l20 11q2 2 8 5m-331 2-14-8q-8 6-16 9-2 1-3 1l7 7 5 5 2-2ZM72 244q-20 2-19 36v17q3 0 4.5-1t2.5-3 2-7q4-21 20-21h14q17 0 35 17 12 10 20 10h3v-20q0-7-3-13t-8-10.5-10.5-8T121 235q-31-11-44 6-2 3-5 3m-18 85q3 13 13.5 25T92 371q6 3 11.5 3t11.5-3q9-3 17-9.5t13.5-15T153 329q1-3 1-7v-15h-3q-14 0-30-14-14-13-25-13H82q-2 0-3 1t-3 8q-4 23-23 23v10q0 4 1 7m57 72-8-9-8 9 3 9h11Zm-41-25-14 8 19 12 2 2 12-12q-2 0-3-1-8-3-16-9m0 80q-3-4-1-7l15-32-1-4q-2 1-5 1t-8-3q-2-1-2-2h-1l-25-16q-1 0-4 2-10 5-14 8t-6.5 8-2.5 13v41h60Zm44 9 8-13-12-27H97l-12 27 7 13h11Zm39-19q0-17 7.5-25t22.5-17q-4-3-14-9-3-2-4-2l-25 16h-1q0 1-2 2-5 3-8 3t-5-1l-1 4 14 32q2 4 0 7l-5 9h21Zm303-62-14-8q-8 6-16 9-2 1-3 1l7 7 5 5 2-2Zm-79-140q-20 2-19 36v17q4 0 5.5-2t3.5-9q4-21 21-21h13q17 0 36 17 11 10 19 10h3v-20q0-13-10-23t-23-14q-31-11-44 6-2 3-5 3m-18 85q3 13 13.5 25t24.5 17q6 3 11.5 3t11.5-3q14-5 24.5-17t13.5-25q1-4 1-7v-15h-3q-14 0-30-14-13-13-25-13h-13q-3 0-4 1t-2 8q-5 23-24 23v10q0 3 1 7m58 72-8-9-9 9 3 9h11Zm-42-25-14 8 19 12 2 2 12-12q-1 0-3-1-8-3-16-9m-72 30-13-8q-8 6-17 9-1 1-2 1l11 12 2-2Zm-78-140q-20 2-20 36v17h1q4 0 5.5-2t2.5-9q5-21 21-21h13q18 0 36 17 12 10 19 10h4v-20q0-13-10-23t-24-14q-30-11-43 6-2 3-5 3m-19 85q3 13 14 25t24 17q7 3 12 3t12-3q13-5 24-17t14-25q1-4 1-7v-15h-4q-13 0-29-15-14-12-26-12h-13q-3 0-4 1t-2 8q-5 23-23 23h-1v10q0 3 1 7m58 71-8-8-8 8 2 10h12Zm-34-2 11-12q-1 0-2-1-9-3-17-9l-13 8 19 12zm37 67 8-13-12-27h-14l-12 27 8 13Zm77 0v-41q0-11-4.5-16T322 417q-1 0-1-.5v-.5l-3-1-26 16q-1 1-3 2-4 3-8 3-2 0-5-1l-1 4 15 31q2 4 0 8l-6 9Zm31-31q-3-3-1-7l15-32-1-4q-2 1-5 1t-8-3q-2-1-2-2h-1l-25-16q-1 0-2.5 1l-1.5 1q-10 6-14 9 10 6 15 9.5t10 12 5 20.5v19h21Zm45 9 7-13-12-27h-13l-12 27 7 13Zm77 0v-41q0-11-4.5-16T474 395l-1.5-1q-1.5-1-2.5-1l-25 16h-1q0 1-2 2-5 3-8 3t-5-1l-1 4 15 32q1 4-1 7l-5 9Z"/></svg></span>
 						</div>
-						<h6>Classes individuals o en grup</h6>
+						<p class="feature-text">Classes individuals o en grup</p>
 					</div>
 				</div>
 
@@ -240,9 +240,9 @@
 				<div class="feature-block col-lg-3 col-md-6 col-sm-12">
 					<div class="inner-box wow fadeInUp">
 						<div class="icon-box">
-							<span class="icon flaticon-mortarboard" aria-hidden="true"></span>
+							<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M503 157q9 3 10 13t-8 14l-49 24q1 3 1 6v114q7 0 12 5.5t5 12.5v22q0 5-4 8l3 42q0 3-1 6t-3 5-4.5 3-5.5 1h-19q-6 0-10.5-4.5T426 418l3-42q-4-3-4-8v-22q0-7 5-12.5t12-5.5V215l-56 27q10 45 27 94 8 20-9 34-51 40-116 61-31 10-62 0-65-21-116-61-17-14-9-34 17-49 27-94L9 184q-9-4-8-14t10-13l231-78q15-5 30 0l90 30q7 3 4.5 10t-9.5 5l-90-31q-10-3-20 0L17 171l226 110q14 7 28 0 61-30 157-76l-141-37q-5 10-17 10h-26q-8 0-13.5-5.5T225 159q0-14 10-24 14-13 32-7t22 25l151 39q4 1 7 4l50-25-107-36q-7-3-4.5-10t9.5-4Zm-233 6q5 0 4-5 0-11-10.5-15t-18.5 3q-5 5-5 13 0 4 4 4Zm121 154q-12-36-19-68l-95 46q-20 10-40 0l-95-46q-7 32-19 68 15 11 33 22t34.5 18 29.5 11.5 20.5 6 6 9-8.5 6.5q-19-4-55.5-20.5T118 332q-2 4-3 9-4 10 4 17 49 38 112 58 26 9 52 0 63-20 112-58 8-7 4-17-1-4-3-9-20 15-45 28t-44.5 20-30.5 10q-7 1-8.5-6.5t5.5-8.5q18-4 54.5-20.5T391 317m50 101h17l-2-39h-13Zm18-72q0-4-3-4h-13q-3 0-3 4v18h19Z"/></svg></span>
 						</div>
-						<h6>Presencial i en línia</h6>
+						<p class="feature-text">Presencial i en línia</p>
 					</div>
 				</div>
 
@@ -250,9 +250,9 @@
 				<div class="feature-block col-lg-3 col-md-6 col-sm-12">
 					<div class="inner-box wow fadeInUp">
 						<div class="icon-box">
-							<span class="icon flaticon-check-2" aria-hidden="true"></span>
+							<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M429 194v281q0 8-8 8H8q-8 0-8-8V62q0-8 8-8h339q8 0 8 8t-8 8H17v397h396V194q0-8 8-8t8 8m81-151L179 365q-2 2-6 2-3 0-6-2L52 233l-1-1q-5-7 1.5-12t11.5 2l110 125L498 31q6-6 11.5 0t.5 12"/></svg></span>
 						</div>
-						<h6>Primera classe gratuïta</h6>
+						<p class="feature-text">Primera classe gratuïta</p>
 					</div>
 				</div>
 
@@ -275,7 +275,7 @@
 				<div class="content-column col-lg-7 col-md-12 col-sm-12">
 					<div class="inner-column">
 
-						<h3>Sobre mi</h3>
+						<h2>Sobre mi</h2>
 						<div class="text">
 							<p>Hola! Soc l'Olga, professora de català i castellà amb més de 8 anys d'experiència en l'ensenyament d'aquests idiomes. M'apassiona compartir els meus coneixements lingüístics i culturals amb els meus estudiants, ajudant-los a desembolicar-se amb confiança en tots dos idiomes.<br><br>
 
@@ -325,9 +325,9 @@
 								<div class="inner-box wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
 
 									<div class="icon-box">
-										<span class="icon flaticon-clock" aria-hidden="true"></span>
+										<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M511 280q7 70-31 130-6 8-14.5 2.5T463 399q35-54 28-118.5T439 171q-54-53-129-53t-128.5 53T128 299.5 181 428q46 46 110.5 52.5T409 452q9-5 14 3.5t-3 13.5q-50 33-110 33-10 0-20-1-72-7-123-58-31-31-46-72H50q-10 0-10-10t10-10h65q-5-18-6-38H64q-10 0-10-10t10-10h44q1-19 5-38H10q-10 0-10-10t10-10h109q7-21 18-39H78q-10 0-10-10t10-10h72q8-10 17-19 42-42 99-54V77q-12-3-19-12t-7-21q0-14 10-24t24-10h72q14 0 24 10t10 24q0 12-7.5 21T354 77v26q57 12 99 54 51 51 58 123M260 44q0 4 2 7.5t5 5 7 1.5h72q6 0 10-4t4-10-4-10-10-4h-72q-6 0-10 4t-4 10m26 55q24-3 48 0V78h-48Zm153 329.5q3-2.5 7-2.5t7 2.5 3 7-3 7.5-7 3-7-3-3-7.5 3-7m-238.5-238Q246 145 310 145t109.5 45.5T465 300t-45.5 109.5T310 455t-109.5-45.5T155 300t45.5-109.5m14 205Q254 435 310 435t95.5-39.5T445 300t-39.5-95.5T310 165t-95.5 39.5T175 300t39.5 95.5M373 222q7-7 14 0t0 14l-1 2-48 48q3 6 3 14t-4 15-11.5 11.5T310 331q-13 0-22-9t-9-22q0-8 3-14l-22-22q-7-7 0-14t14 0l22 22q7-3 14-3t14 3Zm-71 85.5q3 3.5 8 3.5t8-3.5 3-8-3-7.5-8-3-8 3-3 7.5 3 8M417 290q10 0 10 10t-10 10h-9q-10 0-10-10t10-10Zm-205 0q10 0 10 10t-10 10h-9q-10 0-10-10t10-10Zm88-88v-9q0-10 10-10t10 10v9q0 10-10 10t-10-10m20 195v10q0 10-10 10t-10-10v-10q0-10 10-10t10 10M3 354q3-3 7-3t7 3 3 7.5-3 7-7 2.5-7-2.5-3-7 3-7.5"/></svg></span>
 									</div>
-									<h5>Durada: 1 hora</h5>
+									<p class="feature-text">Durada: 1 hora</p>
 								</div>
 							</div>
 
@@ -336,9 +336,9 @@
 								<div class="inner-box wow fadeInUp" data-wow-delay="150ms" data-wow-duration="1500ms">
 
 									<div class="icon-box">
-										<span class="icon flaticon-teaching" aria-hidden="true"></span>
+										<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M472 16q8 0 8 8v264q0 8-8 8H288v16h-16v-16H32v32H16v-32H8q-8 0-8-8v-32q0-8 8-8h16q-8-11-8-24v-72q0-17 11.5-28.5T56 112h13Q56 98 56 78V40q0-10 7-17t17-7h48q10 0 17 7t7 17v6l15 30q2 4-.5 8t-6.5 4h-9q-2 13-11 24h29q19 0 31 14l24 28V24q0-8 8-8ZM72 40v38q0 13 8.5 23t20.5 11q14 1 24.5-8.5T136 80q0-8 8-8h3l-10-20q-1-2-1-4v-8q0-8-8-8H80q-8 0-8 8m43 88H93l11 22Zm-83 96q0 10 7 17t17 7h64v-24q0-8-8-8H72q-8 0-8-8v-24h16v16h32q10 0 17 7t7 17v24h40v-56q0-5 5-7t9 1l25 26q7 7 17 7t17-7l52-52-21-21-42 43q-3 2-6.5 2t-5.5-3l-38-45q-8-8-19-8h-36l-22 44q-2 4-7 4t-7-4l-22-44H56q-10 0-17 7t-7 17Zm160 24h32v-14q-12-2-20-11l-12-12Zm96 32v-16H16v16Zm176 0V32H240v125l34-35q6-5 12 0l2 3 42-43 12 12-43 42 19 18q5 6 0 12l-58 57q-8 9-20 11v14h56q8 0 8 8v24ZM336 65l-44 22-8-14 48-24q4-2 8 0l44 22 44-22 8 14-48 24q-2 1-4 1t-4-1Zm8 71h96v16h-96Zm0 32h96v16h-96Zm0 32h96v16h-96Zm0 32h96v16h-96ZM24 440q0-27 23-41-15-12-15-31 0-17 11.5-28.5T72 328t28.5 11.5T112 368q0 19-15 31 23 14 23 41v48q0 8-8 8H32q-8 0-8-8Zm31-89q-7 7-7 17t7 17 17 7 17-7 7-17-7-17-17-7-17 7m-15 89v40h64v-40q0-13-9.5-22.5T72 408t-22.5 9.5T40 440m96 0q0-27 23-41-15-12-15-31 0-17 11.5-28.5T184 328t28.5 11.5T224 368q0 19-15 31 23 14 23 41v48q0 8-8 8h-80q-8 0-8-8Zm31-89q-7 7-7 17t7 17 17 7 17-7 7-17-7-17-17-7-17 7m-15 89v40h64v-40q0-13-9.5-22.5T184 408t-22.5 9.5T152 440m96 0q0-27 23-41-15-12-15-31 0-17 11.5-28.5T296 328t28.5 11.5T336 368q0 19-15 31 23 14 23 41v48q0 8-8 8h-80q-8 0-8-8Zm31-89q-7 7-7 17t7 17 17 7 17-7 7-17-7-17-17-7-17 7m-15 89v40h64v-40q0-13-9.5-22.5T296 408t-22.5 9.5T264 440m96 0q0-27 23-41-15-12-15-31 0-17 11.5-28.5T408 328t28.5 11.5T448 368q0 19-15 31 23 14 23 41v48q0 8-8 8h-80q-8 0-8-8Zm31-89q-7 7-7 17t7 17 17 7 17-7 7-17-7-17-17-7-17 7m-15 89v40h64v-40q0-13-9.5-22.5T408 408t-22.5 9.5T376 440"/></svg></span>
 									</div>
-									<h5>Classes en línia o presencials</h5>
+									<p class="feature-text">Classes en línia o presencials</p>
 								</div>
 							</div>
 
@@ -347,9 +347,9 @@
 								<div class="inner-box wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
 
 									<div class="icon-box">
-										<span class="icon flaticon-software" aria-hidden="true"></span>
+										<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M0 466V46q0-10 10-10h492q10 0 10 10v420q0 10-10 10H10q-10 0-10-10M492 56H20v40h191q10 0 10 10t-10 10H20v340h472V116H301q-10 0-10-10t10-10h191ZM251 331q-5-2-5-8V218q0-5 5-8l90-53q5-3 10 0l90 53q5 3 5 8v105q0 5-5 8l-90 52q-2 2-4.5 2t-5.5-2Zm95 32 70-40-70-41-70 41Zm80-58v-81l-70-41v82Zm-90-122-70 41v81l70-40Zm-230 23q-10 0-10-10t10-10h60q10 0 10 10t-10 10Zm90 40q10 0 10 10t-10 10H76q-10 0-10-10t10-10Zm0 60q10 0 10 10t-10 10H76q-10 0-10-10t10-10Zm0 60q10 0 10 10t-10 10H76q-10 0-10-10t10-10Zm60-250q-10 0-10-10t10-10 10 10-10 10"/></svg></span>
 									</div>
-									<h5>Classes multiplataforma</h5>
+									<p class="feature-text">Classes multiplataforma</p>
 								</div>
 							</div>
 
@@ -358,9 +358,9 @@
 								<div class="inner-box wow fadeInUp" data-wow-delay="150ms" data-wow-duration="1500ms">
 
 									<div class="icon-box">
-										<span class="icon flaticon-check-2" aria-hidden="true"></span>
+										<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M429 194v281q0 8-8 8H8q-8 0-8-8V62q0-8 8-8h339q8 0 8 8t-8 8H17v397h396V194q0-8 8-8t8 8m81-151L179 365q-2 2-6 2-3 0-6-2L52 233l-1-1q-5-7 1.5-12t11.5 2l110 125L498 31q6-6 11.5 0t.5 12"/></svg></span>
 									</div>
-									<h5>Des de 20&nbsp;€/classe</h5>
+									<p class="feature-text">Des de 20&nbsp;€/classe</p>
 								</div>
 							</div>
 
@@ -415,9 +415,9 @@
 								<div class="inner-box">
 									<div class="icon-box">
 
-										<span class="icon flaticon-mortarboard" aria-hidden="true"></span>
+										<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M503 157q9 3 10 13t-8 14l-49 24q1 3 1 6v114q7 0 12 5.5t5 12.5v22q0 5-4 8l3 42q0 3-1 6t-3 5-4.5 3-5.5 1h-19q-6 0-10.5-4.5T426 418l3-42q-4-3-4-8v-22q0-7 5-12.5t12-5.5V215l-56 27q10 45 27 94 8 20-9 34-51 40-116 61-31 10-62 0-65-21-116-61-17-14-9-34 17-49 27-94L9 184q-9-4-8-14t10-13l231-78q15-5 30 0l90 30q7 3 4.5 10t-9.5 5l-90-31q-10-3-20 0L17 171l226 110q14 7 28 0 61-30 157-76l-141-37q-5 10-17 10h-26q-8 0-13.5-5.5T225 159q0-14 10-24 14-13 32-7t22 25l151 39q4 1 7 4l50-25-107-36q-7-3-4.5-10t9.5-4Zm-233 6q5 0 4-5 0-11-10.5-15t-18.5 3q-5 5-5 13 0 4 4 4Zm121 154q-12-36-19-68l-95 46q-20 10-40 0l-95-46q-7 32-19 68 15 11 33 22t34.5 18 29.5 11.5 20.5 6 6 9-8.5 6.5q-19-4-55.5-20.5T118 332q-2 4-3 9-4 10 4 17 49 38 112 58 26 9 52 0 63-20 112-58 8-7 4-17-1-4-3-9-20 15-45 28t-44.5 20-30.5 10q-7 1-8.5-6.5t5.5-8.5q18-4 54.5-20.5T391 317m50 101h17l-2-39h-13Zm18-72q0-4-3-4h-13q-3 0-3 4v18h19Z"/></svg></span>
 									</div>
-									<h4>Tasques addicionals</h4>
+									<h3>Tasques addicionals</h3>
 									<div class="text">No poso deures als meus alumnes, ja que entenc que cadascú té la seva agenda amb les seves prioritats i responsabilitats. Però, si és del teu interès fer deures, m'ho comentes i els tindràs.</div>
 
 								</div>
@@ -429,9 +429,9 @@
 									<div class="inner-box">
 										<div class="icon-box">
 
-											<span class="icon flaticon-bar-chart" aria-hidden="true"></span>
+											<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M304 299q6 0 10 4t4 10v185q0 6-4 10t-10 4h-94q-6 0-10-4t-4-10V313q0-6 4-10t10-4Zm-14 184V327h-66v156Zm201-296q6 0 10 4t4 10v297q0 6-4 10t-10 4h-95q-4 0-7-2t-5-5-2-7V201q0-6 4-10t10-4Zm-14 296V215h-67v268ZM118 368q6 0 10 4t4 10v116q0 6-4 10t-10 4H23q-4 0-7-2t-5-5-2-7V382q0-6 4-10t10-4Zm-14 115v-87H37v87ZM507 14q4 4 3 10l-9 121q-1 13-14 13h-1q-6-1-10-5.5t-4-9.5l7-89-182 142q-9 7-18 0L151 96 28 214q-4 4-10 4-6 1-11-5-9-10 1-20L141 66q9-8 18 0l129 101L457 35l-92-6q-2-1-5-2t-4.5-3-2.5-5-1-6q1-6 5.5-9.5T368 0l129 9q6 1 10 5"/></svg></span>
 										</div>
-										<h4>Progrés setmanal</h4>
+										<h3>Progrés setmanal</h3>
 										<div class="text">També, si l'alumne vol practicar l'escriptura, ofereixo la possibilitat de corregir una redacció de qualsevol tema a la setmana. D'aquesta manera, l'alumne pot practicar i veure com evoluciona la seva escriptura si és del seu interès.</div>
 
 									</div>
@@ -442,9 +442,9 @@
 							<div class="feature-block-three col-xl-12 col-lg-12 col-md-12 col-sm-12">
 								<div class="inner-box">
 									<div class="icon-box">
-										<span class="icon flaticon-bullhorn" aria-hidden="true"></span>
+										<span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M183 98q22-22 65-9t83.5 53.5T385 226t-9 65q-4 4-9 6l-60 25q-40 16-74 42l23 23q2 2 2 5.5t-2 5.5l-6 6 41 41q12 12 12 28t-11.5 27.5-28 11.5-27.5-11l-41-42q-2 2-5 2-4 0-6-2l-29-29q-17 8-35 8h-1q-34 0-59-25-24-24-23.5-59T61 295l16-16q49-49 75-112 22-56 24-59 3-5 7-10m-14 323 21 21 33-33-20-20q-5 4-8 8l-17 16q-4 5-9 8m78 68q7 7 17 7 6 0 6-6 0-9-7-16l-41-41-16 15Zm33-33-41-41-6 6 41 41q9 9 11 21 7-15-5-27m-41-63-19-19q-2 2-6 5l20 19Zm62-86 15-6-8-2q-42-14-80-53-44-43-55-88l-7 15q-27 66-78 117l-15 16q-20 20-20.5 48T72 402t47 20h1q27 0 47-20l17-17q51-50 117-78m-62-122-23 23q10 14 23 27t27 23l23-23q-16-5-31-19-14-14-19-30zm65 34q4-3 0-13.5T289 184t-23-15q-4-1-7-1t-5 1q-3 4 0 12 4 12 15 23t21.5 15 13.5 0m60 60q17-16 4-53.5T320 154q-25-25-52-39t-48-14q-17 0-26 8-2 3-4 7l-2 5q-5 16 2 40 6 16 17 34l36-37q10-10 28-4 16 5 30 19 15 16 19.5 32.5T316 231l-37 36q17 11 34 17 24 7 39 2 3-1 6.5-2.5t5.5-4.5m103-92q8 0 8 8t-8 8h-72q-8 0-8-8t8-8Zm-105-33q-4-7 4-11l80-37q7-3 10.5 4t-3.5 10l-81 38h-3q-5 0-7-4m-28-30q-6-5-1-11l59-71q5-7 11.5-1.5T404 52l-59 71q-3 3-6 3t-5-2m-34-26q-8-2-6-10l22-82q2-8 10-6t6 10l-22 82q-2 6-8 6z"/></svg></span>
 									</div>
-									<h4>Primera classe gratuïta</h4>
+									<h3>Primera classe gratuïta</h3>
 									<div class="text">Per a les primeres classes jo proporciono el material als alumnes. Qualsevol altre dubte, me'l pots plantejar a la primera classe gratuïta de 30 minuts o pots contactar amb mi en privat.</div>
 
 								</div>
@@ -494,7 +494,9 @@
 				<div class="title">Testimonis</div>
 				<h2>Valoracions de les nostres classes</h2>
 			</div>
-			<div class="testimonial-carousel-three owl-carousel owl-theme">
+			<div class="testimonial-carousel-three" role="region" aria-roledescription="carrusel" aria-label="Testimonis">
+				<div class="testimonial-nav"><button type="button" data-direction="previous" aria-label="Opinió anterior"><img src="images/icons/testimonial-left-arrow.png" alt="" width="50" height="50" loading="lazy" decoding="async"></button><button type="button" data-direction="next" aria-label="Opinió següent"><img src="images/icons/testimonial-right-arrow.png" alt="" width="50" height="50" loading="lazy" decoding="async"></button></div>
+				<div class="testimonial-track" role="group" aria-label="Opinions" tabindex="0">
 
 				<!-- Testimonial Block Three -->
 				<div class="testimonial-block-three">
@@ -503,9 +505,9 @@
 							<div class="image" aria-hidden="true">
 
 							</div>
-							<div class="quote flaticon-left-quote" aria-hidden="true"></div>
+							<div class="quote" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M406 210q45 2 76 35t31 78q0 47-33.5 80.5T399 437q-30 0-55-14.5T303.5 382 286 324q-6-77 24.5-142.5T385 77q5-4 10 0 5 5 15 14 13 14 24 25 5 5 1 10-32 47-29 84m-7 211q41 0 69.5-28.5t28.5-69-28.5-69T399 226q-4 0-6.5-4.5t-3-16 6-35T418 123l-20-20q-6-6-8-9-13 12-25.5 28.5t-30 46-26.5 70-6 84.5q3 42 30.5 70t66.5 28M122 210q45 2 76 35t31 78q0 47-33.5 80.5T115 437q-45 0-77.5-32T2 324q-6-77 24.5-142.5T100 77q6-4 11 0t15 15q12 13 24 24 4 5 1 10-33 47-29 84m-7 211q41 0 69.5-28.5t28.5-69-28.5-69T115 226q-5 0-7-4.5t-2.5-16 6-35T134 123l-20-20q-6-7-8-9-13 12-25.5 28.5t-30 46-26.5 70-6 84.5q2 28 15 50.5t34.5 35T115 421"/></svg></div>
 						</div>
-						<h5>Pablo Aragón Mureddu</h5>
+						<h3>Pablo Aragón Mureddu</h3>
 						<div class="designation">Recomanacions de classes de català escrites en català</div>
 						<div class="text">L'Olga Muñoz és una gran mestra amb la qual he après molt de català. Sempre dóna les classes amb molta energia i un somriure. A més, cerca que l'alumne se senti còmode, aprengui i es quedi sense dubtes en tot moment, sempre intentant que les classes siguin millor que la passada. I per si no fos prou, no només té ganes d'ensenyar sinó també d'aprendre amb el estudiant fomentant un ambient molt especial. Recomano molt les classes.</div>
 					</div>
@@ -520,9 +522,9 @@
 							<div class="image" aria-hidden="true">
 
 							</div>
-							<div class="quote flaticon-left-quote" aria-hidden="true"></div>
+							<div class="quote" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M406 210q45 2 76 35t31 78q0 47-33.5 80.5T399 437q-30 0-55-14.5T303.5 382 286 324q-6-77 24.5-142.5T385 77q5-4 10 0 5 5 15 14 13 14 24 25 5 5 1 10-32 47-29 84m-7 211q41 0 69.5-28.5t28.5-69-28.5-69T399 226q-4 0-6.5-4.5t-3-16 6-35T418 123l-20-20q-6-6-8-9-13 12-25.5 28.5t-30 46-26.5 70-6 84.5q3 42 30.5 70t66.5 28M122 210q45 2 76 35t31 78q0 47-33.5 80.5T115 437q-45 0-77.5-32T2 324q-6-77 24.5-142.5T100 77q6-4 11 0t15 15q12 13 24 24 4 5 1 10-33 47-29 84m-7 211q41 0 69.5-28.5t28.5-69-28.5-69T115 226q-5 0-7-4.5t-2.5-16 6-35T134 123l-20-20q-6-7-8-9-13 12-25.5 28.5t-30 46-26.5 70-6 84.5q2 28 15 50.5t34.5 35T115 421"/></svg></div>
 						</div>
-						<h5>Sophie</h5>
+						<h3>Sophie</h3>
 						<div class="designation">Recomanacions de classes de català escrites en català</div>
 						<div class="text">Des del primer moment, l'Olga em va parlar en català i em va ajudar amb la pronunciació. Ho vaig apreciar molt i de seguida vaig saber que era una gran professora. I no m'equivocava. Les classes són variades, plenes de gramàtica i vocabulari i DIVERTIDES. Realment recomano l'Olga.</div>
 					</div>
@@ -530,6 +532,7 @@
 
 
 
+				</div>
 			</div>
 
 		</div>

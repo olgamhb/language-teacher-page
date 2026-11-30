@@ -5,18 +5,24 @@
  * used to load it: bootstrap.css, style.css with its @imports (font-awesome, flaticon, animate, owl,
  * custom-animate), responsive.css, background.css. Selectors no page uses were removed (PurgeCSS plus a
  * DOM check of every page/state); everything else keeps its original order and values.
- * FontAwesome was dropped (icons are inline SVG, see .icon-svg). Hand-maintained: edit this file directly.
+ *
+ * Hand-maintained source: edit this file, then run `npm --prefix tools run build` (tools/build.mjs; first time:
+ * `npm --prefix tools ci`), which writes css/main.min.css and stamps its ?v= hash in every page. The pages link
+ * main.min.css, so a change here only goes live after the build. Run it after editing js/script.js too.
  *
  * Fonts (all self-hosted in /fonts, see the Fonts section):
- *  - Noto Sans TC 400/500/700/900, Latin subset (variable font from Google Fonts, SIL OFL)
- *  - Lato 700, Latin subset (Google Fonts, SIL OFL)
- *  - Conv_Muli (Muli, Latin subset) for the feature-box headings
- *  - Flaticon icon font, subset to the 13 icons in use. To add an icon, regenerate the subset with
- *    fontTools from the full font, e.g.:
- *      pyftsubset fonts/flaticon.woff --unicodes="U+0020,U+F101,U+F112,U+F125,U+F130,U+F143,U+F177,U+F19C,
- *        U+F19E,U+F19F,U+F1A7,U+F1A8,U+F1A9,U+F1AD" --layout-features='*' --flavor=woff2
- *        --output-file=fonts/flaticon-subset.woff2
- *    and add its .flaticon-* class (code points are in css/flaticon.css in git history, before 2026-11).
+ *  - Noto Sans TC 400/500/700/900, Latin subset (variable font from Google Fonts, SIL OFL). Preloaded.
+ *  - Lato 700, Latin subset (Google Fonts, SIL OFL): header phone button (>1200px), "Sobre mí" heading.
+ *  - Muli, Latin subset: Conv_Muli for the feature-box headings, and the · ‘ ’ “ ” of Noto Sans TC.
+ *  Lato and Muli are not preloaded on purpose: on phones they are only used below the fold, and
+ *  measured on desktop a Lato preload changed neither FCP nor LCP but delayed Noto Sans TC.
+ *
+ * Icons are inline SVG (see .icon-svg), no icon font:
+ *  - The former FontAwesome icons (scroll-to-top arrow, Google logo, chevron) are hand-written SVG.
+ *  - The 13 Flaticon icons are the glyph outlines of the Flaticon font (fonts/flaticon.svg or
+ *    fonts/flaticon.woff, U+F101-F1AD), flipped to SVG with viewBox="0 0 512 512" (the em box:
+ *    512 units/em, y = 448 - glyph y). To add one, take its glyph from fonts/flaticon.svg (or draw
+ *    fonts/flaticon.woff with fontTools' SVGPathPen through the transform (1, 0, 0, -1, 0, 448)).
  */
 
 /*
@@ -124,17 +130,6 @@
 	src:
 		url("../fonts/Muli-latin.woff2") format("woff2"),
 		url("../fonts/Muli.woff") format("woff");
-}
-
-/* Icon font: "block" (not swap) so missing glyphs never flash as fallback boxes while it loads. */
-@font-face {
-	font-family: "Flaticon";
-	font-style: normal;
-	font-weight: normal;
-	font-display: block;
-	src:
-		url("../fonts/flaticon-subset.woff2") format("woff2"),
-		url("../fonts/flaticon.woff") format("woff");
 }
 
 /*
@@ -475,60 +470,7 @@ h6 {
 
 /*
  * ======================================================================
- * Flaticon icon classes (only the icons used; font in the Fonts section)
- * ======================================================================
- */
-
-[class^="flaticon-"]:before,
-[class*=" flaticon-"]:before,
-[class^="flaticon-"]:after,
-[class*=" flaticon-"]:after {
-	font-family: Flaticon;
-	font-style: normal;
-}
-.flaticon-phone-call:before {
-	content: "\f101";
-}
-.flaticon-multiply:before {
-	content: "\f112";
-}
-.flaticon-menu-2:before {
-	content: "\f125";
-}
-.flaticon-left-quote:before {
-	content: "\f130";
-}
-.flaticon-check-2:before {
-	content: "\f143";
-}
-.flaticon-clock:before {
-	content: "\f177";
-}
-.flaticon-bullhorn:before {
-	content: "\f19c";
-}
-.flaticon-bar-chart:before {
-	content: "\f19e";
-}
-.flaticon-software:before {
-	content: "\f19f";
-}
-.flaticon-team-1:before {
-	content: "\f1a7";
-}
-.flaticon-teaching:before {
-	content: "\f1a8";
-}
-.flaticon-mortarboard:before {
-	content: "\f1a9";
-}
-.flaticon-languages:before {
-	content: "\f1ad";
-}
-
-/*
- * ======================================================================
- * Animate.css subset: entrance animations used by WOW.js (fadeInUp, fadeInRight)
+ * Animate.css subset: entrance animations for the .wow reveal in js/script.js (fadeInUp, fadeInRight)
  * (c) 2015 Daniel Eden. MIT License: http://daneden.me/animate
  * ======================================================================
  */
@@ -569,79 +511,87 @@ h6 {
 }
 /*
  * ======================================================================
- * Owl Carousel v2 core (testimonial carousel)
- * (c) 2013-2016 David Deutsch. MIT License: https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE
+ * Testimonial carousel core: a native horizontal scroller with scroll snap
+ * (touch swipe, trackpad and keyboard scrolling work without JS).
+ * js/script.js adds the arrows, mouse dragging, autoplay and looping; it
+ * rotates the slides with an inline `order`, no clones.
  * ======================================================================
  */
-.owl-carousel {
-	display: none;
-	width: 100%;
-	-webkit-tap-highlight-color: transparent;
+.testimonial-carousel-three {
+	--per-view: 1; /* slides per view; js/script.js reads it */
 	position: relative;
 	z-index: 1;
-}
-.owl-carousel .owl-stage {
-	position: relative;
-	-ms-touch-action: pan-Y;
-}
-.owl-carousel .owl-stage:after {
-	content: ".";
-	display: block;
-	clear: both;
-	visibility: hidden;
-	line-height: 0;
-	height: 0;
-}
-.owl-carousel .owl-stage-outer {
-	position: relative;
-	overflow: hidden;
-	-webkit-transform: translate3d(0px, 0px, 0px);
-}
-.owl-carousel .owl-item {
-	position: relative;
-	min-height: 1px;
-	float: left;
-	-webkit-backface-visibility: hidden;
+	display: flex;
+	flex-direction: column;
 	-webkit-tap-highlight-color: transparent;
-	-webkit-touch-callout: none;
 }
-.owl-carousel .owl-nav.disabled,
-.owl-carousel .owl-dots.disabled {
+@media (min-width: 1024px) {
+	.testimonial-carousel-three {
+		--per-view: 2;
+	}
+}
+.testimonial-track {
+	display: flex;
+	align-items: flex-start;
+	overflow-x: auto;
+	overflow-y: hidden;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	touch-action: manipulation;
+}
+@supports not (scrollbar-width: none) {
+	.testimonial-track::-webkit-scrollbar {
+		display: none;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.testimonial-track {
+		scroll-behavior: smooth;
+	}
+}
+.testimonial-track > * {
+	flex: 0 0 calc(100% / var(--per-view));
+	min-width: 0;
+	scroll-snap-align: start;
+	scroll-snap-stop: always; /* one slide per swipe, like the old carousel */
+	/* A new `order` must apply at once. The reduced-motion rule at the end gives every element a
+	   0.01ms transition, and transition-property defaults to all, so `order` would otherwise lag a frame. */
+	transition-property: none;
+}
+.testimonial-track.is-dragging {
+	cursor: grab;
+}
+/* The track is as wide as the viewport on phones: draw its keyboard focus ring inside it. */
+.testimonial-carousel-three .testimonial-track[tabindex]:focus-visible {
+	outline-offset: -2px;
+}
+/* The arrows come before the slides in the DOM (and tab order) but sit below them. */
+.testimonial-nav {
+	order: 1;
+	display: flex;
+}
+/* No arrows when every slide fits (the script also sets [hidden], for browsers without :has()). */
+.testimonial-nav[hidden],
+.testimonial-carousel-three:not(:has(.testimonial-track > :nth-child(2))) .testimonial-nav {
 	display: none;
 }
-.owl-carousel .owl-nav .owl-prev,
-.owl-carousel .owl-nav .owl-next,
-.owl-carousel .owl-dot {
+@media (min-width: 1024px) {
+	.testimonial-carousel-three:not(:has(.testimonial-track > :nth-child(3))) .testimonial-nav {
+		display: none;
+	}
+}
+.testimonial-nav button {
+	-webkit-appearance: none;
+	appearance: none;
+	padding: 0;
+	border: 0;
+	font: inherit;
 	cursor: pointer;
-	cursor: hand;
-	-webkit-user-select: none;
-	-khtml-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
+	touch-action: manipulation;
 }
-.owl-carousel.owl-loaded {
+.testimonial-nav img {
 	display: block;
-}
-.owl-carousel.owl-loading {
-	opacity: 0;
-	display: block;
-}
-.owl-carousel.owl-hidden {
-	opacity: 0;
-}
-.owl-carousel.owl-refresh .owl-item {
-	visibility: hidden;
-}
-.owl-carousel.owl-drag .owl-item {
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-}
-.owl-carousel.owl-grab {
-	cursor: move;
-	cursor: grab;
 }
 ul {
 	padding: 0;
@@ -1653,12 +1603,17 @@ img {
 	line-height: 1em;
 }
 
-.feature-block .inner-box h6 {
+/* Feature caption: a <p>, not a heading (no content sits under it). It was an h6, so
+   font-size/line-height/margins/weight repeat what the generic h6 rules gave it. */
+.feature-block .inner-box .feature-text {
 	position: relative;
 	color: #0c0d24;
 	opacity: 0.9;
-	margin-top: 25px;
+	margin: 25px 0 0;
 	font-family: "Conv_Muli", sans-serif;
+	font-size: 18px;
+	font-weight: normal;
+	line-height: 1.6em;
 }
 
 .feature-block:nth-child(2) .inner-box {
@@ -1709,15 +1664,26 @@ img {
 	width: 100%;
 	height: 45px;
 	background-repeat: repeat-x;
-	animation: 30s linear 0s infinite normal none running slide;
+}
+
+/* Wavy border scrolling right at 66.67px/s (it was background-position 0 -> 2000px in 30s, which
+   repaints every frame). Now the layer is 3 tiles (3 x 570px, pattern-04 is 570px wide) wider on the
+   left and moves with transform, on the compositor. 1710px in 25.65s is the same speed, the tiles stay
+   in the same place at every moment, and the loop is seamless (the old 2000px jumped back 290px). */
+@media (prefers-reduced-motion: no-preference) {
+	.connection-section .pattern-layer {
+		left: -1710px;
+		width: calc(100% + 1710px);
+		animation: slide 25.65s linear infinite;
+	}
 }
 
 @keyframes slide {
 	from {
-		background-position: 0 0;
+		transform: translateX(0);
 	}
 	to {
-		background-position: 2000px 0;
+		transform: translateX(1710px);
 	}
 }
 
@@ -1830,10 +1796,12 @@ img {
 	color: #9458e8;
 }
 
-.feature-block-three .inner-box h4 {
+/* h3 (sub-heading of "Cómo funciona"), sized as the h4 it used to be */
+.feature-block-three .inner-box h3 {
 	margin-bottom: 15px;
 	font-weight: 500;
 	color: #0c0d24;
+	font-size: 24px;
 }
 
 .feature-block-three .inner-box .text {
@@ -1911,11 +1879,16 @@ img {
 	line-height: 1em;
 }
 
-.feature-block-four .inner-box h5 {
+/* Class-detail caption: a <p>, not a heading. It was an h5, so font-family/size,
+   line-height and margins repeat what the generic h5 rules gave it. */
+.feature-block-four .inner-box .feature-text {
 	position: relative;
 	color: #0c0d24;
-	margin-top: 25px;
+	margin: 25px 0 0;
 	font-weight: 500;
+	font-family: "Noto Sans TC", sans-serif;
+	font-size: 20px;
+	line-height: 1.6em;
 }
 
 .feature-block-four:nth-child(2) .inner-box {
@@ -2062,11 +2035,14 @@ img {
 	position: relative;
 }
 
-.case-study-section .content-column h3 {
+/* "Sobre mí" section title: an h2, sized as the h3 it used to be (30px at every width;
+   the font-size here also beats the responsive h2 sizes) */
+.case-study-section .content-column h2 {
 	font-family: "Lato", sans-serif;
 	margin-bottom: 20px;
 	color: #0c0d24;
 	font-weight: 700;
+	font-size: 30px;
 }
 
 .case-study-section .content-column .text {
@@ -2145,17 +2121,18 @@ img {
 	background-repeat: no-repeat;
 }
 
-.testimonial-section-three .owl-carousel .owl-stage-outer {
+.testimonial-section-three .testimonial-track {
 	padding: 70px 0 30px;
 }
 
-.testimonial-section-three .owl-theme .testimonial-block-three {
-	margin: 0 15px;
+/* Padding, not margin, keeps 30px between cards: each slide is then exactly one snap step wide. */
+.testimonial-section-three .testimonial-track > .testimonial-block-three {
+	margin: 0;
+	padding: 0 15px;
 }
 
-.testimonial-section-three .owl-carousel {
+.testimonial-section-three .testimonial-carousel-three {
 	margin: 0 -15px;
-	width: auto;
 }
 
 .testimonial-section-three .color-layer {
@@ -2167,38 +2144,25 @@ img {
 	background-color: #f8f3ee;
 }
 
-.testimonial-section-three .owl-dots {
-	display: none;
-}
-
-.testimonial-section-three .owl-nav {
+.testimonial-section-three .testimonial-nav {
 	position: relative;
 	margin-left: 30px;
 	margin-top: 80px;
 }
 
-.testimonial-section-three .owl-nav .owl-prev,
-.testimonial-section-three .owl-nav .owl-next {
+.testimonial-section-three .testimonial-nav button {
 	position: relative;
 	width: 50px;
 	height: 50px;
 	margin-right: 15px;
 	color: #ffffff;
-	line-height: 46px;
-	text-align: center;
 	border-radius: 50%;
-	display: inline-block;
 	background-color: rgba(252, 154, 54, 1);
 	transition: all 300ms ease;
 }
 
-.testimonial-section-three .owl-nav .owl-prev:hover,
-.testimonial-section-three .owl-nav .owl-next:hover {
+.testimonial-section-three .testimonial-nav button:hover {
 	background-color: #ffe111;
-}
-
-.testimonial-section-three .owl-carousel .owl-stage-outer {
-	padding: 70px 0 30px;
 }
 
 .testimonial-section-three .color-layer {
@@ -2262,9 +2226,11 @@ img {
 	font-size: 30px;
 }
 
-.testimonial-block-three .inner-box h5 {
+/* Reviewer name: an h3 under the section h2, sized as the h5 it used to be */
+.testimonial-block-three .inner-box h3 {
 	color: #0c0d24;
 	font-weight: 500;
+	font-size: 20px;
 }
 
 .testimonial-block-three .inner-box .designation {
@@ -2896,7 +2862,8 @@ body {
 }
 
 @media only screen and (max-width: 479px) {
-	h4 {
+	/* was a bare "h4" rule; these h3s were the pages' only h4s */
+	.feature-block-three .inner-box h3 {
 		font-size: 22px;
 		line-height: 1.5em;
 	}
@@ -3055,7 +3022,9 @@ button.scroll-to-top {
 	appearance: none;
 }
 
-/* Inline SVG icons (replace FontAwesome). Stroke icons set fill="none" on the <svg>. */
+/* Inline SVG icons (replace FontAwesome and Flaticon). Stroke icons set fill="none" on the <svg>.
+   The Flaticon icons use viewBox="0 0 512 512", which is the font's em box (512 units/em, baseline at
+   y=448), so 1em + vertical-align -0.125em paints each icon exactly where its glyph was. */
 .icon-svg {
 	width: 1em;
 	height: 1em;
@@ -3064,6 +3033,40 @@ button.scroll-to-top {
 }
 .icon-svg:not([fill]) {
 	fill: currentColor;
+}
+/* Former Flaticon glyphs: two per-context corrections keep them exactly where the glyphs were.
+   1. Pixel snapping. At font sizes where 0.875em ends in .5px (28, 36, 60px), the SVG box edges fall on
+      half pixels and the snapped box drifts +-0.5px from the snapped text baseline. These boxes are 1px
+      taller, with the em box centred in them (0.5px each side), so their edges sit on whole pixels.
+   2. Line height. Where the icon's line sets the height of its box, the glyph's line box (Flaticon
+      ascent/descent 467/-74 plus half-leading) reached lower than the SVG. The bottom margin edge
+      (vertical-align) is set to that depth, and margin-bottom moves the painted box back up to it:
+      60px/60px -> 7px, 36px/50px -> 11px, 28px/50px -> 14px, 14px/30px -> 10px.
+   The other contexts (32px, 30px; fixed-height boxes) need neither. */
+.feature-block .inner-box .icon-box .icon-svg,
+.feature-block-four .inner-box .icon-box .icon-svg {
+	height: calc(1em + 1px); /* painted box -8px..53px */
+	vertical-align: -7px;
+	margin-bottom: -1px;
+}
+.nav-outer .mobile-nav-toggler .icon-svg {
+	height: calc(1em + 1px); /* -5px..32px */
+	vertical-align: -11px;
+	margin-bottom: 6px;
+}
+@media only screen and (max-width: 767px) {
+	.nav-outer .mobile-nav-toggler .icon-svg {
+		vertical-align: -14px; /* -4px..25px */
+		margin-bottom: 10px;
+	}
+}
+.banner-section-four .content-column .phone-box .box-inner .icon .icon-svg {
+	height: calc(1em + 1px); /* -4px..25px */
+	vertical-align: -4px;
+}
+.mobile-menu .close-btn .icon-svg {
+	vertical-align: -10px;
+	margin-bottom: 8.25px;
 }
 .scroll-to-top .icon-svg {
 	display: block;
