@@ -40,7 +40,10 @@ jobs:
             --exclude '.*' \
             --exclude '_site' \
             --exclude '_preview-*' \
-            --exclude '_headers'
+            --exclude '_headers' \
+            --exclude 'tools' \
+            --exclude 'node_modules' \
+            --exclude 'README.md'
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
