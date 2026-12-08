@@ -191,8 +191,10 @@
 		const header = document.querySelector('.main-header');
 		if (!header) { return; }
 		const toTopButtons = document.querySelectorAll('.scroll-to-top');
+		const pinnedQuery = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
 		let threshold = 0;
 		let isFixed = null;
+		let lastScrollPadding = '';
 		let queued = false;
 
 		// Content-box height, rounded like offsetHeight.
@@ -202,18 +204,18 @@
 		}
 
 		// All layout reads live here (init, load, fonts, width change), never in the scroll path.
+		// .fixed-header pins at >=768px without changing header height, so we avoid toggling classes
+		// and triggering extra forced reflows during initial page load.
 		function measure() {
-			const wasFixed = header.classList.contains('fixed-header');
-			header.classList.remove('fixed-header');
+			const height = header.offsetHeight;
 			threshold = contentHeight(header);
-			// Apply .fixed-header for a moment (nothing paints in between) to see
-			// whether it pins the header (fixed on desktop, sticky at 768-1023px) and how tall it is then.
-			header.classList.add('fixed-header');
-			const pinnedPosition = window.getComputedStyle(header).position;
-			const pinnedHeight = (pinnedPosition === 'fixed' || pinnedPosition === 'sticky') ? header.offsetHeight : 0;
-			header.classList.toggle('fixed-header', wasFixed);
-			// Keeps anchor targets and focused elements out from under the pinned header.
-			root.style.scrollPaddingTop = pinnedHeight ? pinnedHeight + 'px' : '';
+			const pinned = pinnedQuery ? pinnedQuery.matches : window.innerWidth >= 768;
+			const nextPadding = pinned && height ? height + 'px' : '';
+			if (nextPadding !== lastScrollPadding) {
+				lastScrollPadding = nextPadding;
+				// Keeps anchor targets and focused elements out from under the pinned header.
+				root.style.scrollPaddingTop = nextPadding;
+			}
 		}
 
 		function update() {

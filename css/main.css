@@ -12,10 +12,9 @@
  *
  * Fonts (all self-hosted in /fonts, see the Fonts section):
  *  - Noto Sans TC 400/500/700/900, Latin subset (variable font from Google Fonts, SIL OFL). Preloaded.
- *  - Lato 700, Latin subset (Google Fonts, SIL OFL): header phone button (>1200px), "Sobre mí" heading.
- *  - Muli, Latin subset: Conv_Muli for the feature-box headings, and the · ‘ ’ “ ” of Noto Sans TC.
- *  Lato and Muli are not preloaded on purpose: on phones they are only used below the fold, and
- *  measured on desktop a Lato preload changed neither FCP nor LCP but delayed Noto Sans TC.
+ *  - Metric-matched "Noto Sans TC Fallback" eliminates webfont layout shift before swap.
+ *  - Noto Sans TC is a CJK font and draws · ‘ ’ “ ” full-width; a second @font-face with unicode-range
+ *    serves those characters from a proportional local sans-serif (falling back to Muli-latin.woff2).
  *
  * Icons are inline SVG (see .icon-svg), no icon font:
  *  - The former FontAwesome icons (scroll-to-top arrow, Google logo, chevron) are hand-written SVG.
@@ -76,13 +75,19 @@
 
 /* Noto Sans TC is a CJK font and draws · ‘ ’ “ ” full-width (1em), so the Catalan punt volat
    ("tranquil·la") and curly quotes showed a wide gap. These later rules have the same descriptors as
-   the Noto rules above, so they win for just these code points and serve them from Muli instead. */
+   the Noto rules above, so they win for just these code points and serve them from a proportional
+   local sans-serif (falling back to Muli-latin.woff2 only if none are installed). */
 @font-face {
 	font-family: "Noto Sans TC";
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url("../fonts/Muli-latin.woff2") format("woff2");
+	src:
+		local("Arial"),
+		local("Helvetica Neue"),
+		local("Liberation Sans"),
+		local("DejaVu Sans"),
+		url("../fonts/Muli-latin.woff2") format("woff2");
 	unicode-range: U+00B7, U+2018-2019, U+201C-201D;
 }
 @font-face {
@@ -90,7 +95,12 @@
 	font-style: normal;
 	font-weight: 500;
 	font-display: swap;
-	src: url("../fonts/Muli-latin.woff2") format("woff2");
+	src:
+		local("Arial"),
+		local("Helvetica Neue"),
+		local("Liberation Sans"),
+		local("DejaVu Sans"),
+		url("../fonts/Muli-latin.woff2") format("woff2");
 	unicode-range: U+00B7, U+2018-2019, U+201C-201D;
 }
 @font-face {
@@ -98,7 +108,12 @@
 	font-style: normal;
 	font-weight: 700;
 	font-display: swap;
-	src: url("../fonts/Muli-latin.woff2") format("woff2");
+	src:
+		local("Arial Bold"),
+		local("Helvetica Neue Bold"),
+		local("Liberation Sans Bold"),
+		local("DejaVu Sans Bold"),
+		url("../fonts/Muli-latin.woff2") format("woff2");
 	unicode-range: U+00B7, U+2018-2019, U+201C-201D;
 }
 @font-face {
@@ -106,30 +121,35 @@
 	font-style: normal;
 	font-weight: 900;
 	font-display: swap;
-	src: url("../fonts/Muli-latin.woff2") format("woff2");
+	src:
+		local("Arial Bold"),
+		local("Helvetica Neue Bold"),
+		local("Liberation Sans Bold"),
+		local("DejaVu Sans Bold"),
+		url("../fonts/Muli-latin.woff2") format("woff2");
 	unicode-range: U+00B7, U+2018-2019, U+201C-201D;
 }
 
-/* Lato: only the bold weight renders (header phone button). */
+/* Metric-matched fallback for Noto Sans TC so webfont swap never shifts layout (CLS = 0). */
 @font-face {
-	font-family: "Lato";
+	font-family: "Noto Sans TC Fallback";
 	font-style: normal;
-	font-weight: 700;
-	font-display: swap;
-	src: url("../fonts/lato-700-latin.woff2") format("woff2");
-	unicode-range:
-		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	font-weight: 400 500;
+	src: local("Arial"), local("Liberation Sans");
+	size-adjust: 99.65%;
+	ascent-override: 116.41%;
+	descent-override: 29.1%;
+	line-gap-override: 0%;
 }
-
 @font-face {
-	font-family: "Conv_Muli";
+	font-family: "Noto Sans TC Fallback";
 	font-style: normal;
-	font-weight: normal;
-	font-display: swap;
-	src:
-		url("../fonts/Muli-latin.woff2") format("woff2"),
-		url("../fonts/Muli.woff") format("woff");
+	font-weight: 600 900;
+	src: local("Arial Bold"), local("Liberation Sans Bold"), local("Arial");
+	size-adjust: 100.82%;
+	ascent-override: 115.06%;
+	descent-override: 28.76%;
+	line-gap-override: 0%;
 }
 
 /*
@@ -378,17 +398,6 @@ h6 {
 }
 .collapse:not(.show) {
 	display: none;
-}
-.collapsing {
-	position: relative;
-	height: 0;
-	overflow: hidden;
-	transition: height 0.35s ease;
-}
-@media screen and (prefers-reduced-motion: reduce) {
-	.collapsing {
-		transition: none;
-	}
 }
 .dropdown {
 	position: relative;
@@ -702,7 +711,7 @@ ul {
 /* --- Global Settings --- */
 
 body {
-	font-family: "Noto Sans TC", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 	font-size: 14px;
 	color: #777777;
 	line-height: 1.7em;
@@ -735,7 +744,7 @@ h6 {
 	margin: 0;
 	background: none;
 	line-height: 1.6em;
-	font-family: "Noto Sans TC", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 }
 
 p {
@@ -786,11 +795,6 @@ li {
 	list-style: none;
 	padding: 0;
 	margin: 0;
-}
-
-img {
-	display: inline-block;
-	max-width: 100%;
 }
 
 .theme-btn {
@@ -1212,7 +1216,7 @@ img {
 	overflow: hidden;
 	background-color: #43b97e;
 	text-transform: uppercase;
-	font-family: "Noto Sans TC", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 }
 
 .btn-style-six:before {
@@ -1258,7 +1262,7 @@ img {
 	border: 2px solid #0c0d24;
 	background: none;
 	text-transform: capitalize;
-	font-family: "Noto Sans TC", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 }
 
 .btn-style-seven:before {
@@ -1382,7 +1386,7 @@ img {
 	font-size: 16px;
 	font-weight: 700;
 	display: inline-block;
-	font-family: "Lato", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 }
 
 .main-header.header-style-three .header-lower .login-box a.register {
@@ -1557,7 +1561,7 @@ img {
 	font-size: 20px;
 	margin-top: 4px;
 	text-transform: uppercase;
-	font-family: "Noto Sans TC", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 }
 
 .banner-section-four .image-column {
@@ -1610,7 +1614,7 @@ img {
 	color: #0c0d24;
 	opacity: 0.9;
 	margin: 25px 0 0;
-	font-family: "Conv_Muli", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 	font-size: 18px;
 	font-weight: normal;
 	line-height: 1.6em;
@@ -1886,7 +1890,7 @@ img {
 	color: #0c0d24;
 	margin: 25px 0 0;
 	font-weight: 500;
-	font-family: "Noto Sans TC", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 	font-size: 20px;
 	line-height: 1.6em;
 }
@@ -2038,7 +2042,7 @@ img {
 /* "Sobre mí" section title: an h2, sized as the h3 it used to be (30px at every width;
    the font-size here also beats the responsive h2 sizes) */
 .case-study-section .content-column h2 {
-	font-family: "Lato", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 	margin-bottom: 20px;
 	color: #0c0d24;
 	font-weight: 700;
@@ -2163,15 +2167,6 @@ img {
 
 .testimonial-section-three .testimonial-nav button:hover {
 	background-color: #ffe111;
-}
-
-.testimonial-section-three .color-layer {
-	position: absolute;
-	right: 0;
-	top: 0;
-	bottom: 0;
-	width: 62%;
-	background-color: #f8f3ee;
 }
 
 .testimonial-block-three {
@@ -2523,127 +2518,13 @@ body {
 		width: 100%;
 		display: none;
 	}
-	.main-menu .navbar-collapse {
-		max-height: 300px;
-		max-width: none;
-		overflow: auto;
-		float: none !important;
-		width: 100% !important;
-		padding: 0 0 0;
-		border: none;
-		margin: 0 0 15px;
-		border-radius: 0;
-		box-shadow: none;
-	}
-
-	.main-menu .collapsing {
-		padding: 0 0 0;
-		border: none;
-		margin: 0 0 15px;
-		border-radius: 0;
-		box-shadow: none;
-	}
-	.main-menu .navbar-collapse > .navigation {
-		float: none !important;
-		margin: 0 !important;
-		width: 100% !important;
-		background: #2c2c2c;
-		border: 1px solid #ffffff;
-		border-top: none;
-	}
-	.main-menu .navbar-collapse > .navigation > li {
-		margin: 0 !important;
-		float: none !important;
-		padding: 0 !important;
-		width: 100%;
-	}
-	.main-menu .navigation > li > a,
-	.main-menu .navigation > li > ul:before {
-		border: none;
-	}
-	.main-menu .navbar-collapse > .navigation > li > a {
-		padding: 10px 10px !important;
-		border: none !important;
-	}
-	.main-menu .navigation li.dropdown > a:after,
-	.main-menu .navigation > li.dropdown > a:before,
-	.main-menu .navigation > li > ul > li > a::before {
-		color: #ffffff !important;
-		right: 15px;
-		font-size: 16px;
-		display: none !important;
-	}
-	.main-menu .navbar-collapse > .navigation > li > ul {
-		position: relative;
-		border: none;
-		float: none;
-		visibility: visible;
-		opacity: 1;
-		display: none;
-		margin: 0;
-		left: auto !important;
-		right: auto !important;
-		top: auto !important;
-		padding: 0;
-		outline: none;
-		width: 100%;
-		background: #2c2c2c;
-		border-radius: 0;
-		transition: none !important;
-	}
-	.main-menu .navbar-collapse > .navigation > li > ul {
-		border-top: 1px solid rgba(255, 255, 255, 1) !important;
-	}
-	.main-menu .navbar-collapse > .navigation > li,
-	.main-menu .navbar-collapse > .navigation > li > ul > li {
-		border-top: 1px solid rgba(255, 255, 255, 1) !important;
-		border-bottom: none;
-		opacity: 1 !important;
-		top: 0 !important;
-		left: 0 !important;
-		visibility: visible !important;
-	}
-	.main-menu .navbar-collapse > .navigation > li:first-child {
-		border: none;
-	}
-	.main-menu .navbar-collapse > .navigation > li > a,
-	.main-menu .navbar-collapse > .navigation > li > ul > li > a {
-		padding: 10px 10px !important;
-		line-height: 22px;
-		color: #ffffff;
-		background: #2c2c2c;
-		text-align: left;
-	}
-	.main-menu .navbar-collapse > .navigation > li > a:hover,
-	.main-menu .navbar-collapse > .navigation > li > a:active,
-	.main-menu .navbar-collapse > .navigation > li > a:focus {
-		background: #cc8809;
-	}
-	.main-menu .navbar-collapse > .navigation > li:hover > a,
-	.main-menu .navbar-collapse > .navigation > li > ul > li:hover > a {
-		background: #2c2c2c;
-		color: #ffffff !important;
-	}
-	.main-menu .navbar-collapse > .navigation li.dropdown .dropdown-btn {
-		display: block;
-	}
-	.main-menu .navbar-collapse > .navigation li.dropdown:after,
-	.main-menu .navigation > li > ul:before {
-		display: none !important;
-	}
 	.main-header .nav-outer {
 		width: 100%;
-	}
-	.main-menu .navigation > li:before {
-		display: none;
 	}
 	.nav-outer .mobile-nav-toggler {
 		display: block;
 		padding: 8px 0;
 		margin: 0 0 0 20px;
-	}
-	#navbarSupportedContent {
-		display: block;
 	}
 	h1 {
 		font-size: 36px;
@@ -2733,8 +2614,6 @@ body {
 	}
 	.main-header.header-style-three .nav-outer {
 		margin-top: 0;
-	}
-	.main-header.header-style-three .nav-outer {
 	}
 	.main-header.header-style-three .nav-outer .main-menu {
 		float: left;
@@ -2885,7 +2764,7 @@ body {
 		left: 10%;
 		width: 250px;
 		height: 250px;
-		background-size: cover;
+		object-fit: cover;
 	}
 	.footer-style-two .upper-box .phone {
 		margin-left: 0;
@@ -2896,9 +2775,17 @@ body {
 }
 /*
  * ======================================================================
- * Decorative background images (background.css, WebP only)
+ * Decorative background images (background.css, WebP + pure CSS crescent)
+ * Below-the-fold non-repeating decorative layers are rendered as lazy <img>
+ * elements in HTML (.decor-img) so they do not compete with initial load.
  * ======================================================================
  */
+.decor-img {
+	max-width: none;
+	object-fit: none;
+	object-position: left top;
+	pointer-events: none;
+}
 .img-background-case-curve {
 	background-image: url("../images/background/case-curve.webp");
 }
@@ -2908,32 +2795,17 @@ body {
 .img-background-pattern-02 {
 	background-image: url("../images/background/pattern-02.webp");
 }
+/* Pure CSS crescent matching images/background/pattern-03.png (747x878) without an image request. */
 .img-background-pattern-03 {
-	background-image: url("../images/background/pattern-03.webp");
+	background-image:
+		radial-gradient(436.5px 436.5px at 533px 376px, #ffffff 99.7%, transparent 100%),
+		radial-gradient(509.8px 466.6px at 509.25px 411px, #fff9ce 99.7%, transparent 100%);
 }
 .img-background-pattern-04 {
 	background-image: url("../images/background/pattern-04.webp");
 }
-.img-background-pattern-05 {
-	background-image: url("../images/background/pattern-05.webp");
-}
-.img-icons-icon-01 {
-	background-image: url("../images/icons/icon-01.webp");
-}
 .img-icons-icon-02 {
 	background-image: url("../images/icons/icon-02.webp");
-}
-.img-icons-icon-03 {
-	background-image: url("../images/icons/icon-03.webp");
-}
-.img-icons-icon-04 {
-	background-image: url("../images/icons/icon-04.webp");
-}
-.img-icons-icon-05 {
-	background-image: url("../images/icons/icon-05.webp");
-}
-.img-icons-icon-06 {
-	background-image: url("../images/icons/icon-06.webp");
 }
 .img-icons-icon-07 {
 	background-image: url("../images/icons/icon-07.webp");
@@ -2941,20 +2813,19 @@ body {
 .img-icons-icon-08 {
 	background-image: url("../images/icons/icon-08.webp");
 }
-.img-icons-icon-09 {
-	background-image: url("../images/icons/icon-09.webp");
+
+/* Defer layout and paint for off-screen sections that do not overflow their boxes. */
+.relationship-section {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 815px;
 }
-.img-icons-icon-10 {
-	background-image: url("../images/icons/icon-10.webp");
+.connection-section {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 1012px;
 }
-.img-icons-pattern-01 {
-	background-image: url("../images/icons/pattern-01.webp");
-}
-.img-icons-pattern-02 {
-	background-image: url("../images/icons/pattern-02.webp");
-}
-.img-icons-pattern-03 {
-	background-image: url("../images/icons/pattern-03.webp");
+.footer-style-two {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 395px;
 }
 
 /*
@@ -2987,7 +2858,7 @@ body {
 	border-radius: 5px;
 	background-color: #ffe111;
 	color: #06082e;
-	font-family: "Lato", sans-serif;
+	font-family: "Noto Sans TC", "Noto Sans TC Fallback", sans-serif;
 	font-size: 16px;
 	font-weight: 700;
 	line-height: 1.5;

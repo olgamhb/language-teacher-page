@@ -160,7 +160,7 @@ CSS or JS edits **do not go live**, because the pages only load the `.min` files
 | Path | Browser cache | Consequence for you |
 |---|---|---|
 | HTML pages | none (Cloudflare default: revalidate every time) | Edits show up as soon as the deploy finishes. |
-| `/css/*`, `/js/*` | 7 days | Safe, because the build changes `?v=` whenever the content changes. |
+| `/css/*`, `/js/*` | 1 year, `immutable` | Safe, because the build changes `?v=` whenever the content changes. |
 | `/images/*`, `/favicon.ico` | 30 days | Replacing an image **under the same file name** can show the old one to returning visitors for up to 30 days. For an immediate change, use a new file name and update the HTML. |
 | `/fonts/*` | 1 year, `immutable` | A changed font **must** get a new file name; otherwise returning visitors keep the old one for a year. |
 
@@ -178,17 +178,17 @@ Any markup change (a section, a class, the head, an icon) has to be repeated in 
 - Reduced motion: a global `prefers-reduced-motion: reduce` rule at the end of the file shortens all animations and transitions to 0.01 ms. The carousel slides opt out with `transition-property: none`. Don't add a transition to `.testimonial-block-three`, or arrow clicks will skip slides when reduced motion is on.
 
 ### Fonts
-- The main font is **Noto Sans TC**, a CJK font self-hosted as a Latin subset. It draws `’` (curly apostrophe) and `·` (Catalan *punt volat*, as in "tranquil·la") **full-width**. A second `@font-face` with `unicode-range` serves those characters, and curly quotes, from Muli. Keep that rule. In text you add, prefer the straight `'`; don't use a middle dot as a separator.
-- Lato 700 is used only for the header phone button, and Muli for the feature-box text. Preloading them was measured and made things slower; keep only the Noto Sans TC preload.
+- All text uses **Noto Sans TC**, a CJK font self-hosted as a preloaded Latin variable subset (`fonts/noto-sans-tc-latin.woff2`), paired with a metric-matched `"Noto Sans TC Fallback"` `@font-face` (`size-adjust` / ascent / descent overrides) to prevent layout shift before swap.
+- Because Noto Sans TC draws `’` (curly apostrophe) and `·` (Catalan *punt volat*, as in "tranquil·la") **full-width**, a second `@font-face` with `unicode-range` serves those characters, and curly quotes, from a proportional local sans-serif (falling back to `Muli-latin.woff2`). Keep that rule. In text you add, prefer the straight `'`; don't use a middle dot as a separator.
 
 ### Icons
 There is no icon font. Every icon is **inline SVG** (`<svg class="icon-svg" aria-hidden="true" ...>`) and takes its colour from `currentColor`. The comment at the top of `css/main.css` explains how to add a new one from `fonts/flaticon.svg` (glyph outlines, flipped with `y = 448 - y`). The `fonts/flaticon.*` and `fonts/fontawesome-*` files are kept only as sources; no page loads them.
 
 ### Images
 - There is no image build. Convert new photos to WebP yourself, e.g. `cwebp -q 80 in.jpg -o out.webp`, and keep the `<picture>` + `srcset` pattern used by the existing photos (`images/teacher/olga2*.webp`, `images/office/oficina*.webp`). Always set `width` and `height` on `<img>` to avoid layout shift.
-- Below-the-fold images use `loading="lazy"`. Never lazy-load anything in the first screen.
-- **The largest element on screen (LCP) is the hero's decorative background** `images/background/pattern-03.webp`, set by `.icon-layer-eight` in CSS. Each index page preloads it in `<head>` with `fetchpriority="high"`. If the hero design changes, update or remove that preload in all three pages, or it will waste bandwidth on an image that no longer matters.
-- The hero photo `images/teacher/olga.webp` also has `fetchpriority="high"`. Don't add more high-priority images; they compete with each other.
+- Below-the-fold images (including non-repeating decorative layers with `.decor-img`) use `loading="lazy"`. Never lazy-load anything in the first screen.
+- The hero's decorative crescent (`.icon-layer-eight` / `.img-background-pattern-03`) is drawn with pure CSS `radial-gradient` instead of an external image so it renders immediately without competing for bandwidth.
+- The hero photo `images/teacher/olga.webp` is the desktop LCP element and has `fetchpriority="high"`. Don't add more high-priority images; they compete with each other.
 
 ### JavaScript (`js/script.js`)
 - Plain JavaScript (ES2020), no libraries. jQuery, Owl Carousel and WOW.js were removed. It handles:
