@@ -191,7 +191,7 @@
 		const header = document.querySelector('.main-header');
 		if (!header) { return; }
 		const toTopButtons = document.querySelectorAll('.scroll-to-top');
-		const pinnedQuery = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
+		const unpinnedQuery = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
 		let threshold = 0;
 		let isFixed = null;
 		let lastScrollPadding = '';
@@ -204,12 +204,12 @@
 		}
 
 		// All layout reads live here (init, load, fonts, width change), never in the scroll path.
-		// .fixed-header pins at >=768px without changing header height, so we avoid toggling classes
-		// and triggering extra forced reflows during initial page load.
+		// .fixed-header pins above 767px (matching the CSS max-width: 767px rule) without changing
+		// header height, so we avoid toggling classes and triggering extra forced reflows during load.
 		function measure() {
 			const height = header.offsetHeight;
 			threshold = contentHeight(header);
-			const pinned = pinnedQuery ? pinnedQuery.matches : window.innerWidth >= 768;
+			const pinned = unpinnedQuery ? !unpinnedQuery.matches : window.innerWidth > 767;
 			const nextPadding = pinned && height ? height + 'px' : '';
 			if (nextPadding !== lastScrollPadding) {
 				lastScrollPadding = nextPadding;

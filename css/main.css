@@ -85,6 +85,7 @@
 	src:
 		local("Arial"),
 		local("Helvetica Neue"),
+		local("Roboto"),
 		local("Liberation Sans"),
 		local("DejaVu Sans"),
 		url("../fonts/Muli-latin.woff2") format("woff2");
@@ -98,6 +99,7 @@
 	src:
 		local("Arial"),
 		local("Helvetica Neue"),
+		local("Roboto"),
 		local("Liberation Sans"),
 		local("DejaVu Sans"),
 		url("../fonts/Muli-latin.woff2") format("woff2");
@@ -111,6 +113,7 @@
 	src:
 		local("Arial Bold"),
 		local("Helvetica Neue Bold"),
+		local("Roboto Bold"),
 		local("Liberation Sans Bold"),
 		local("DejaVu Sans Bold"),
 		url("../fonts/Muli-latin.woff2") format("woff2");
@@ -124,6 +127,7 @@
 	src:
 		local("Arial Bold"),
 		local("Helvetica Neue Bold"),
+		local("Roboto Bold"),
 		local("Liberation Sans Bold"),
 		local("DejaVu Sans Bold"),
 		url("../fonts/Muli-latin.woff2") format("woff2");
@@ -135,7 +139,7 @@
 	font-family: "Noto Sans TC Fallback";
 	font-style: normal;
 	font-weight: 400 500;
-	src: local("Arial"), local("Liberation Sans");
+	src: local("Arial"), local("Roboto"), local("Liberation Sans");
 	size-adjust: 99.65%;
 	ascent-override: 116.41%;
 	descent-override: 29.1%;
@@ -145,7 +149,7 @@
 	font-family: "Noto Sans TC Fallback";
 	font-style: normal;
 	font-weight: 600 900;
-	src: local("Arial Bold"), local("Liberation Sans Bold"), local("Arial");
+	src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"), local("Arial"), local("Roboto");
 	size-adjust: 100.82%;
 	ascent-override: 115.06%;
 	descent-override: 28.76%;
@@ -447,6 +451,9 @@ h6 {
 	}
 	img {
 		page-break-inside: avoid;
+	}
+	.decor-img {
+		display: none;
 	}
 	h2,
 	h3,
@@ -2812,20 +2819,6 @@ body {
 }
 .img-icons-icon-08 {
 	background-image: url("../images/icons/icon-08.webp");
-}
-
-/* Defer layout and paint for off-screen sections that do not overflow their boxes. */
-.relationship-section {
-	content-visibility: auto;
-	contain-intrinsic-size: auto 815px;
-}
-.connection-section {
-	content-visibility: auto;
-	contain-intrinsic-size: auto 1012px;
-}
-.footer-style-two {
-	content-visibility: auto;
-	contain-intrinsic-size: auto 395px;
 }
 
 /*
