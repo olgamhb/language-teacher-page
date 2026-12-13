@@ -7,12 +7,12 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# CSS and JS are referenced with ?v=<hash>, which the build (npm --prefix tools run build) updates. The 7-day lifetime limits
-# how long a stale file can stick if that step is skipped.
+# CSS and JS are content-hashed with ?v=<hash> by the build (npm --prefix tools run build),
+# so browsers can cache them for a year and fetch new versions immediately when the hash changes.
 /css/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=31536000, immutable
 /js/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=31536000, immutable
 
 # Images can be replaced under the same name, so their lifetime is 30 days rather than a year.
 /images/*
